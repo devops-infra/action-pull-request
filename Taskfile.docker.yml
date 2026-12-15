@@ -43,13 +43,13 @@ tasks:
   docker:cmds:
     desc: Show full docker build command
     cmds:
-      - echo -e '{{.DOCKER_BUILD_START}} {{.DOCKER_BUILD_FINISH}}' | {{.SED}} 's/--/ \\\n+  --/g'
+      - task: scripts:docker:cmds
 
   docker:build:
     desc: Build Docker image
     cmds:
       - docker buildx create --use
-      - '{{.DOCKER_BUILD_START}} {{.DOCKER_BUILD_FINISH}}'
+      - task: scripts:docker:build
 
   docker:build:inspect:
     desc: Inspect built Docker image
@@ -65,7 +65,9 @@ tasks:
       - task: docker:login
     cmds:
       - docker buildx create --use
-      - '{{.DOCKER_BUILD_START}} --push {{.DOCKER_BUILD_FINISH}}'
+      - task: scripts:docker:build
+        vars:
+          PUSH_ARG: --push
 
   docker:push:inspect:
     desc: Inspect built Docker image
